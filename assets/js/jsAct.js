@@ -1,6 +1,7 @@
 // Lleno los campos del usuario si existe en la BD. Si no existe los deja en blanco
 function llenaCampos() {
-    if (!(localStorage.getItem("nombre") === "No olvides actualizar tus datos.")) {  // si existen datos para ese usuario
+    // si existen datos para ese usuario
+    if (!(localStorage.getItem("nombre") === "No olvides actualizar tus datos.")) {
         const id = localStorage.getItem("auth_user_id");
         var settings = {
             url: baseUrl + "/api/usuarios/" + id,
@@ -32,7 +33,7 @@ document.getElementById("actForm").addEventListener("submit", async (event) => {
         telefono: document.getElementById("telefono").value,
         direccion: document.getElementById("direccion").value,
         ciudad: document.getElementById("ciudad").value,
-        correo: localStorage.getItem("correo"),
+        correo: localStorage.getItem("correo")
     };
     try {
         const response = await fetch( baseUrl + "/api/usuarios",
@@ -48,14 +49,14 @@ document.getElementById("actForm").addEventListener("submit", async (event) => {
             localStorage.setItem("nombre",document.getElementById("nombre").value);
             window.location.href = "../User/user.html";
         } else {
-            //alert(`La actualización falló : statsus : ${result.status} name : ${result.name} code:${result.code}`);
-            throw new Error("Error al actualizar los datos. Vuelva a ingresar.");
+            //console.log("response :", response);
+            //console.log("result :", result);
+            throw new Error(result.error);
         }
     } catch (error) {
-        alert("Error Actualización:" + error);
-        console.error("Error de Actualización:", error);
+        alert(error)
     }
-});
+})
 
 document.getElementById("logout").addEventListener("click", async (event) => {
     event.preventDefault();

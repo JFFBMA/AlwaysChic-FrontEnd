@@ -27,8 +27,10 @@ document.getElementById("regForm").addEventListener("submit", async (event) => {
                 localStorage.setItem("nombre","No olvides actualizar tus datos.");
                 window.location.href = "../index.html#login";
             } else {
-                //alert(`El registro falló : statsus : ${result.status} ${result.name} ${result.code}`);
-                throw new Error(result.code);
+                //alert(`El registro falló : status : ${result.status} ${result.name} ${result.code}`);
+                //console.log("response :",response);
+                //console.log("result.error :",result.error);
+                throw new Error(result.error);
             }
         } catch (error) {
             errorPass.textContent = error.message;

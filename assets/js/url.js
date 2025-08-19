@@ -1,4 +1,4 @@
-const dev = false
+const dev = true
 
 const baseUrl = (dev)
     ? "http://localhost:4000"
